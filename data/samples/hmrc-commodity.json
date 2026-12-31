@@ -1,0 +1,24 @@
+{
+"@odata.context": "https://api.uktradeinfo.com/$metadata#Commodity(Hs6Code,Hs6Description)",
+"value": [
+{"Hs6Code":"270120","Hs6Description":"Briquettes, ovoids and similar solid fuels manufactured from coal"},
+{"Hs6Code":"440130","Hs6Description":"Sawdust and wood waste and scrap, whether or not agglomerated in logs, briquettes, pellets or similar forms"},
+{"Hs6Code":"440130","Hs6Description":"Sawdust and wood waste and scrap, whether or not agglomerated in logs, briquettes, pellets or similar forms"},
+{"Hs6Code":"440130","Hs6Description":"Sawdust and wood waste and scrap, whether or not agglomerated in logs, briquettes, pellets or similar forms"},
+{"Hs6Code":"440130","Hs6Description":"Sawdust and wood waste and scrap, whether or not agglomerated in logs, briquettes, pellets or similar forms"},
+{"Hs6Code":"440130","Hs6Description":"Sawdust and wood waste and scrap, whether or not agglomerated in logs, briquettes, pellets or similar forms"},
+{"Hs6Code":"440132","Hs6Description":"Wood briquettes"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440139","Hs6Description":"Sawdust and wood waste and scrap, agglomerated in logs or similar forms (excl. pellets and briquettes)"},
+{"Hs6Code":"440200","Hs6Description":"Wood charcoal, incl. shell or nut charcoal, whether or not agglomerated (excl. wood charcoal used as a medicament, charcoal mixed with incense, activated charcoal and charcoal in the form of crayons)  "},
+{"Hs6Code":"440210","Hs6Description":"Bamboo charcoal, incl. shell or nut charcoal, whether or not agglomerated (excl. used as a medicament, mixed with incense, activated bamboo charcoal and in the form of crayons)"},
+{"Hs6Code":"440220","Hs6Description":"Wood charcoal of shell or nut, whether or not agglomerated (excl. of bamboo, used as a medicament, mixed with incense, activated charcoal and in the form of crayons)"},
+{"Hs6Code":"440290","Hs6Description":"Wood charcoal, whether or not agglomerated (excl. of bamboo or shell or nut, charcoal used as a medicament, charcoal mixed with incense, activated charcoal and charcoal in the form of crayons)"},
+{"Hs6Code":"960990","Hs6Description":"Pencils, pastels, drawing charcoals, writing or drawing chalks and tailors' chalks"},
+{"Hs6Code":"960990","Hs6Description":"Pencils, pastels, drawing charcoals, writing or drawing chalks and tailors' chalks"}
+]
+}

@@ -86,22 +86,29 @@ export const DUMMY_PRODUCTS: readonly DummyProduct[] = [
 ];
 export const productOf = (hs6: Hs6) => DUMMY_PRODUCTS.find((product) => product.hs6 === hs6)!;
 
-/** Berapa perusahaan yang diperiksa, dan berapa yang cocok. Angka contoh. */
-export const COUNTS: Record<Hs6, Record<Country, { checked: number; matched: number }>> = {
+type Counts = {
+  /** Berapa perusahaan yang diperiksa. */
+  checked: number;
+  /** Berapa yang cocok untuk setiap syarat, urutannya sama dengan conditionsOf. Yang pertama: semua yang cocok. */
+  matched: readonly [number, number, number, number];
+};
+
+/** Angka contoh. Perusahaan contohnya sendiri hanya sebagian kecil darinya. */
+export const COUNTS: Record<Hs6, Record<Country, Counts>> = {
   "440220": {
-    GB: { checked: 1240, matched: 86 },
-    NL: { checked: 640, matched: 31 },
-    SA: { checked: 518, matched: 24 },
+    GB: { checked: 1240, matched: [86, 41, 12, 23] },
+    NL: { checked: 640, matched: [31, 17, 11, 14] },
+    SA: { checked: 518, matched: [24, 13, 9, 10] },
   },
   "090111": {
-    GB: { checked: 2310, matched: 143 },
-    NL: { checked: 1105, matched: 67 },
-    SA: { checked: 870, matched: 38 },
+    GB: { checked: 2310, matched: [143, 74, 19, 58] },
+    NL: { checked: 1105, matched: [67, 36, 22, 29] },
+    SA: { checked: 870, matched: [38, 16, 24, 12] },
   },
   "080111": {
-    GB: { checked: 980, matched: 52 },
-    NL: { checked: 560, matched: 29 },
-    SA: { checked: 430, matched: 17 },
+    GB: { checked: 980, matched: [52, 27, 8, 15] },
+    NL: { checked: 560, matched: [29, 15, 7, 11] },
+    SA: { checked: 430, matched: [17, 8, 6, 9] },
   },
 };
 
@@ -633,39 +640,50 @@ export const prospectById = (id: string) => PROSPECTS.find((prospect) => prospec
 export const prospectByName = (name: string) => PROSPECTS.find((prospect) => prospect.name === name)!;
 
 // ---------- Kalimat pencarian ----------
-/** Pilihan terakhir di "Cari importir ... di ... yang ...". Urutannya tetap, jadi pilihannya ikut saat negara diganti. */
-type Condition = { label: string; test: (prospect: Prospect) => boolean };
+/**
+ * Pilihan terakhir di "Cari importir ... di ... yang ...". Syaratnya terpenuhi kalau ada bukti yang menunjukkannya.
+ * Urutannya tetap, jadi pilihannya ikut saat negara diganti.
+ */
+type Condition = { label: string; shownBy: (evidence: Evidence, months: string) => boolean };
 
-const has = (type: Evidence["type"]) => (prospect: Prospect) =>
-  prospect.evidence.some((evidence) => evidence.type === type);
-const monthCount = (prospect: Prospect) => prospect.months?.replaceAll("0", "").length ?? 0;
-
-const ANY: Condition = { label: "buktinya cukup", test: () => true };
+const ANY: Condition = { label: "buktinya cukup", shownBy: () => true };
 const FROM_INDONESIA: Condition = {
   label: "menyebut asal Indonesia",
-  test: (prospect) => prospect.scoreParts.indonesia === 5,
+  shownBy: ({ quote }) => /Indonesia|Sumatra|Java|Sulawesi/.test(quote ?? ""),
 };
 const WITH_RECORDS: Condition[] = [
   ANY,
-  { label: "rutin mengimpor", test: (prospect) => monthCount(prospect) >= 3 },
-  // Catatan pertamanya baru ada mulai Agustus 2026.
-  { label: "baru mulai mengimpor", test: ({ months }) => (months?.indexOf("1") ?? -1) >= 9 },
+  {
+    label: "rutin mengimpor",
+    shownBy: ({ type }, months) => type === "customs_record" && months.replaceAll("0", "").length >= 3,
+  },
+  {
+    label: "baru mulai mengimpor",
+    // Catatan pertamanya baru ada mulai Agustus 2026.
+    shownBy: ({ type }, months) => type === "customs_record" && months.indexOf("1") >= 9,
+  },
   FROM_INDONESIA,
 ];
 const WITHOUT_RECORDS: Condition[] = [
   ANY,
-  { label: "mengaku importir di situsnya", test: has("own_site_import") },
-  { label: "ikut pameran di 2026", test: has("trade_show") },
+  { label: "mengaku mengimpor", shownBy: ({ type }) => type === "own_site_import" },
+  { label: "ikut pameran di 2026", shownBy: ({ type }) => type === "trade_show" },
   FROM_INDONESIA,
 ];
 export const conditionsOf = (country: Country) => (country === "GB" ? WITH_RECORDS : WITHOUT_RECORDS);
 
 export type Search = { hs6: Hs6; country: Country; condition: number };
 
-export function findProspects({ hs6, country, condition }: Search): Prospect[] {
-  const { test } = conditionsOf(country)[condition];
-  return PROSPECTS.filter((prospect) => prospect.hs6 === hs6 && prospect.country === country && test(prospect));
+/** Bukti terkuat yang menjawab syaratnya. Belum tentu bukti terkuat perusahaan itu, misalnya untuk "ikut pameran". */
+export function proofOf(prospect: Prospect, { country, condition }: Search): Evidence | undefined {
+  const { shownBy } = conditionsOf(country)[condition];
+  return prospect.evidence.find((evidence) => shownBy(evidence, prospect.months ?? ""));
 }
+
+export const findProspects = (search: Search): Prospect[] =>
+  PROSPECTS.filter(
+    (prospect) => prospect.hs6 === search.hs6 && prospect.country === search.country && proofOf(prospect, search),
+  );
 
 /** Produk contoh yang disebut di pertanyaan, atau null. */
 export const recognize = (question: string): Hs6 | null =>

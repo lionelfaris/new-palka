@@ -8,6 +8,7 @@ import {
   findProspects,
   PROSPECTS,
   prospectByName,
+  proofOf,
   recognize,
   riskLevel,
 } from "./data";
@@ -61,12 +62,36 @@ test("risiko mengikuti aturan SPEC bagian 12 dan terpisah dari skor", () => {
 test("setiap pilihan di kalimat pencarian ada hasilnya", () => {
   for (const { hs6 } of DUMMY_PRODUCTS) {
     for (const { code: country } of COUNTRIES) {
-      const counts = conditionsOf(country).map(
-        (_, condition) => findProspects({ hs6, country, condition }).length,
-      );
-      expect(Math.min(...counts), `${hs6} ${country} ${counts}`).toBeGreaterThan(0);
-      expect(counts[0]).toBeLessThan(COUNTS[hs6][country].matched);
+      const { checked, matched } = COUNTS[hs6][country];
+      expect(conditionsOf(country)).toHaveLength(matched.length);
+      expect(matched[0]).toBeLessThan(checked);
+      for (const [condition, count] of matched.entries()) {
+        const found = findProspects({ hs6, country, condition });
+        const examples = found.length;
+        expect(examples, `${hs6} ${country} ${condition}`).toBeGreaterThan(0);
+        // Yang pertama ditampilkan di halaman depan sebagai yang paling cocok.
+        expect(found[0].riskLevel, found[0].name).not.toBe("high");
+        // Contohnya hanya sebagian, dan satu syarat tidak mungkin dipenuhi lebih banyak daripada semua yang cocok.
+        expect(count).toBeGreaterThan(examples);
+        expect(count).toBeLessThanOrEqual(matched[0]);
+      }
     }
+  }
+});
+
+test("bukti yang ditampilkan menjawab syarat yang dipilih", () => {
+  const kolen = prospectByName("Contoh Kolen B.V.");
+  const proof = (condition: number) => proofOf(kolen, { hs6: "440220", country: "NL", condition });
+  expect(conditionsOf("NL").map(({ label }, i) => [label, proof(i)?.type])).toEqual([
+    ["buktinya cukup", "own_site_import"],
+    ["mengaku mengimpor", "own_site_import"],
+    ["ikut pameran di 2026", "trade_show"],
+    ["menyebut asal Indonesia", "own_site_import"],
+  ]);
+  // Poin "menyebut asal Indonesia" hanya untuk yang kutipannya memang menyebutnya.
+  for (const prospect of PROSPECTS) {
+    const named = proofOf(prospect, { hs6: prospect.hs6, country: prospect.country, condition: 3 });
+    expect(named !== undefined, prospect.name).toBe(prospect.scoreParts.indonesia === 5);
   }
 });
 

@@ -1,6 +1,6 @@
 import { conditionsOf, COUNTRIES, DUMMY_PRODUCTS, type Country, type Hs6, type Search } from "./data";
 
-/** Pencarian sebagai kalimat. Setiap bagian yang berlatar bisa diganti, dan hasilnya langsung ikut. */
+/** Pencarian sebagai kalimat. Setiap bagian yang bergaris bawah bisa diganti, dan hasilnya langsung ikut. */
 export function SearchSentence(props: {
   search: Search;
   onChange: (patch: Partial<Search>) => void;

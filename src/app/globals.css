@@ -116,33 +116,27 @@
 
 /* Tampilan dummy dan penjelasan interaktif di halaman depan */
 @layer components {
-  /* Bagian kalimat yang bisa diganti. Bentuknya "label teks" dari pedoman merek hal. 17. */
+  /* Bagian kalimat yang bisa diganti di hasil pencarian. Garis bawahnya sama dengan tautan, tanda bisa diklik. */
   .part {
     appearance: none;
     field-sizing: content;
     max-width: 100%;
-    padding: 0.1em 1.6em 0.16em 0.45em;
-    border-radius: 0.35em;
-    background: var(--color-white)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23111a44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
-      no-repeat right 0.5em center / 0.6em;
+    padding: 0 1em 0.05em 0;
+    border-bottom: 2px solid var(--color-edge);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23111a44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+      no-repeat right 0.1em center / 0.6em;
     color: var(--color-midnight);
     font-weight: 800;
     line-height: 1.3;
     text-overflow: ellipsis;
+    transition: border-color 150ms;
+    &:hover {
+      border-color: currentColor;
+    }
   }
   .part option {
     font-size: 1rem;
     font-weight: 500;
-  }
-  .sentence-light .part {
-    background-color: var(--color-kertas);
-    outline: 1.5px solid var(--color-edge);
-    outline-offset: -1.5px;
-    &:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
   }
 
   /* Panel bukti: masuk dari kanan, dan keluar ke arah yang sama */

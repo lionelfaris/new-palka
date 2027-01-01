@@ -73,23 +73,24 @@ Halaman depan dan layar di bawah ini memakai data fiktif, supaya alurnya bisa di
 | Alamat | Isi |
 | --- | --- |
 | `/` | Halaman depan dengan penjelasan yang bisa diklik |
+| `/harga` | Empat paket contoh dan perbandingan isinya |
 | `/cari` | Pilih kode HS dan negara, lalu baca bukti, skor, dan risiko setiap prospek |
 | `/daftar` | Prospek yang disimpan beserta statusnya, bisa diunduh sebagai CSV |
 | `/pesan` | Draf pesan untuk satu buyer. Anda yang menyalin dan mengirimnya |
 | `/laporan` | Dari yang cocok, dihubungi, dibalas, sampai meeting |
 | `/masuk` | Tampilan masuk. Tombolnya langsung membuka `/cari` |
 
-Jangan deploy halaman depan ini dulu. Isinya menjanjikan fitur yang belum ada, dan harganya masih `Rp [angka]`.
+Jangan deploy halaman depan ini dulu. Isinya menjanjikan fitur yang belum ada, dan harganya hanya contoh. Nama, harga, dan isi paket diatur di `src/components/landing/plans.ts`.
 
 ## Letak kode
 
 ```text
-src/app/page.tsx            halaman depan
+src/app/(public)/           halaman depan dan harga
 src/app/(app)/dashboard/    halaman chat dan hasil
 src/app/(dummy)/            layar contoh: cari, daftar, pesan, laporan
 src/app/masuk/              tampilan masuk, juga contoh
 src/app/api/chat/           menerima pesan dan mengalirkan jawaban
-src/components/landing/     bagian halaman depan
+src/components/landing/     bagian halaman depan dan harga
 src/components/brand/       logo Kairou
 src/components/dummy/       isi layar contoh. Datanya di data.ts, ingatannya di store.ts
 src/components/chat/        layar awal, obrolan, dan kotak pesan

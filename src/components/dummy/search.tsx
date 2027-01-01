@@ -8,7 +8,18 @@ import { MAX_MESSAGE_LENGTH } from "@/lib/chat";
 import { formatHs, formatNumber } from "@/lib/format";
 import { leaveQuestion } from "@/lib/handoff";
 import { h1Class, mainButtonClass } from "./classes";
-import { COUNTRIES, countryName, COUNTS, DUMMY_PRODUCTS, findProspects, productOf, type Country, type Hs6 } from "./data";
+import {
+  conditionsOf,
+  COUNTRIES,
+  countryName,
+  COUNTS,
+  DUMMY_PRODUCTS,
+  findProspects,
+  productOf,
+  proofOf,
+  type Country,
+  type Hs6,
+} from "./data";
 import { Icon } from "./icons";
 import { fitLabel, ROLE_LABEL } from "./labels";
 import { Risk, StatusPill } from "./parts";
@@ -196,7 +207,7 @@ function Run() {
   const stages = [
     country === "GB" ? "Membaca catatan impor resmi" : "Membaca situs perusahaan dan daftar pameran",
     `Memeriksa ${formatNumber(checked)} perusahaan`,
-    `Menulis alasan untuk ${matched} yang cocok`,
+    `Menulis alasan untuk ${matched[0]} yang cocok`,
   ];
 
   useEffect(() => {
@@ -252,12 +263,12 @@ function Results() {
       <SearchSentence
         search={search}
         onChange={changeSearch}
-        className="sentence-light mt-5 text-xl leading-[1.9] font-semibold text-midnight sm:text-2xl"
+        className="mt-5 text-xl leading-[1.9] font-medium text-midnight sm:text-2xl"
       />
       <p role="status" className="mt-2">
-        {condition === 0
-          ? `${formatNumber(checked)} perusahaan diperiksa, ${matched} cocok. Data contoh memuat ${prospects.length} di antaranya.`
-          : `${prospects.length} prospek di data contoh memenuhi syarat ini.`}
+        {formatNumber(checked)} perusahaan diperiksa, {matched[condition]}{" "}
+        {condition === 0 ? "cocok" : conditionsOf(country)[condition].label}. Data contoh memuat {prospects.length} di
+        antaranya.
       </p>
 
       <div className="mt-7">
@@ -304,7 +315,7 @@ function Results() {
                   <span className="sr-only">Risiko: </span>
                   <Risk prospect={prospect} />
                 </p>
-                <p className="text-[0.9375rem] @max-table:col-span-2">{prospect.topEvidence.summary}.</p>
+                <p className="text-[0.9375rem] @max-table:col-span-2">{proofOf(prospect, search)!.summary}.</p>
                 <div className="justify-self-end @max-table:col-start-2 @max-table:row-start-1 @max-table:self-start">
                   {status === null ? (
                     <button

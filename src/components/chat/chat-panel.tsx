@@ -23,14 +23,14 @@ export function ChatPanel({ mode }: { mode: ChatMode }) {
   return (
     <section
       aria-label="Obrolan"
-      className={`flex min-h-0 flex-col bg-water ${pane === "result" ? "max-lg:hidden" : ""}`}
+      className={`flex min-h-0 flex-1 flex-col ${pane === "result" ? "max-lg:hidden" : ""}`}
     >
       <div
         ref={log}
         role="log"
         tabIndex={0}
         aria-label="Isi obrolan"
-        className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6"
+        className="min-h-0 flex-1 overflow-y-auto px-4 py-3 -outline-offset-3 lg:px-6"
         onScroll={({ currentTarget: box }) => {
           following.current = box.scrollHeight - box.scrollTop - box.clientHeight < FOLLOW_DISTANCE_PX;
         }}
@@ -41,21 +41,23 @@ export function ChatPanel({ mode }: { mode: ChatMode }) {
         ))}
         {waiting && (
           <div className="mt-4">
-            <Step running="Membaca pertanyaanmu" />
+            <Step running="Membaca pertanyaan Anda" />
           </div>
         )}
         {error && (
-          <div role="alert" className="mt-4 border-l-4 border-caution pl-3">
+          <div role="alert" className="mt-4 on-light rounded-card bg-coral-soft px-4 py-3 text-ink">
             <p>{error}</p>
-            <button type="button" className="mt-1 font-medium underline underline-offset-3" onClick={retry}>
+            <button type="button" className="mt-1 font-bold underline underline-offset-3" onClick={retry}>
               Coba lagi
             </button>
           </div>
         )}
       </div>
-      <div className="border-t border-rule px-4 py-4 sm:px-6">
+      <div className="px-3 pt-2 pb-4">
         <Composer placeholder="Tanya lagi, misalnya: yang rutin saja" submitLabel="Kirim" />
-        <ModeNote mode={mode} />
+        <div className="px-3">
+          <ModeNote mode={mode} />
+        </div>
       </div>
     </section>
   );

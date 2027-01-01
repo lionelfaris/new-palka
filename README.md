@@ -1,6 +1,6 @@
 # Kairou
 
-Mencarikan calon pembeli luar negeri untuk eksportir Indonesia, dengan bukti yang bisa dicek. Tulis produkmu di chat, lalu hasilnya tampil sebagai tabel di sebelahnya. Rancangan lengkapnya ada di [SPEC.md](SPEC.md).
+Mencarikan calon pembeli luar negeri untuk eksportir Indonesia, dengan bukti yang bisa dicek. Tulis produk Anda di chat, lalu hasilnya tampil sebagai tabel di sebelahnya. Rancangan lengkapnya ada di [SPEC.md](SPEC.md).
 
 ## Menjalankan
 
@@ -50,6 +50,7 @@ Perilaku AI diatur di `src/server/ai/instructions.ts`, dan alatnya di `src/serve
 
 Sudah ada:
 
+- Halaman depan dengan contoh hasil dari `data/samples/`.
 - Chat dengan Claude, Gemini, atau kata kunci saja.
 - Importir Inggris dari HMRC untuk semua kode HS, dan bulan apa saja mereka tercatat.
 - Nilai pasar Inggris, Belanda, dan Arab Saudi dari UN Comtrade.
@@ -66,8 +67,11 @@ Sisa tugas B1 (Yermi): database, `src/lib/env.ts`, CI, dan deploy. Sisa tugas A1
 ## Letak kode
 
 ```text
+src/app/page.tsx            halaman depan
 src/app/(app)/dashboard/    halaman chat dan hasil
 src/app/api/chat/           menerima pesan dan mengalirkan jawaban
+src/components/landing/     bagian halaman depan
+src/components/brand/       logo Kairou
 src/components/chat/        layar awal, obrolan, dan kotak pesan
 src/components/dashboard/   tabel importir, nilai pasar, pilihan produk
 src/lib/                    nama aplikasi, daftar produk, alamat hasil, format angka, kontrak data
@@ -88,4 +92,4 @@ Nama aplikasi diatur di satu tempat: `APP_NAME` di `src/lib/app.ts`.
 - Angka pasar: [UN Comtrade](https://comtradeplus.un.org/). Endpoint tanpa kunci hanya cocok untuk pemakaian kecil. Untuk pemakaian rutin, daftar akun gratis dan pakai kunci (SPEC.md bagian 21).
 - `data/samples/` disalin dari respons API pada 31 Desember 2026. Dua importir perorangan di dalamnya sudah diganti dengan nama fiktif.
 - Untuk bekerja tanpa internet, isi `DATA_SOURCE=sample` di `.env.local`.
-- Huruf: Atkinson Hyperlegible Next, lisensinya di `src/app/fonts/LICENSE.txt`.
+- Huruf: Plus Jakarta Sans dan IBM Plex Mono, lisensinya di `src/app/fonts/`.

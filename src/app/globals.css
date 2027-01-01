@@ -24,6 +24,9 @@
   --container-table: 58rem;
 }
 
+/* Layar yang cukup tinggi untuk bagian yang menempel. Saat diperbesar 400%, tempatnya dipakai isinya dulu. */
+@custom-variant tall (@media (height >= 32rem));
+
 /* Dua warna ini berganti menurut latarnya, lihat .on-midnight di bawah. */
 @theme inline {
   --color-soft: var(--soft);
@@ -75,15 +78,15 @@
 }
 
 @layer components {
-  /* Stabilo: satu frasa kunci per halaman */
+  /* Stabilo: satu frasa kunci per halaman. Tingginya mengikuti huruf, supaya tidak menutupi baris di atasnya. */
   .stabilo {
+    display: inline-block;
     margin-inline: -0.04em -0.1em;
-    padding: 0.02em 0.2em 0.06em;
+    padding: 0 0.2em 0.16em;
     border-radius: 0.18em;
     background: var(--color-coral);
     color: var(--color-ink);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    line-height: 1;
   }
 
   .select-pill {
@@ -111,6 +114,138 @@
   }
 }
 
+/* Tampilan dummy dan penjelasan interaktif di halaman depan */
+@layer components {
+  /* Bagian kalimat yang bisa diganti. Bentuknya "label teks" dari pedoman merek hal. 17. */
+  .part {
+    appearance: none;
+    field-sizing: content;
+    max-width: 100%;
+    padding: 0.1em 1.6em 0.16em 0.45em;
+    border-radius: 0.35em;
+    background: var(--color-white)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23111a44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+      no-repeat right 0.5em center / 0.6em;
+    color: var(--color-midnight);
+    font-weight: 800;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+  }
+  .part option {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .sentence-light .part {
+    background-color: var(--color-kertas);
+    outline: 1.5px solid var(--color-edge);
+    outline-offset: -1.5px;
+    &:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Panel bukti: masuk dari kanan, dan keluar ke arah yang sama */
+  .side-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(36rem, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-white);
+    color: var(--color-ink);
+    opacity: 0;
+    transition-property: opacity, translate, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-behavior: allow-discrete;
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 3rem 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0.1s;
+    }
+    @media (width >= 40rem) {
+      border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+    }
+    &[open] {
+      opacity: 1;
+      translate: 0 0;
+      @starting-style {
+        opacity: 0;
+        @media (prefers-reduced-motion: no-preference) {
+          translate: 3rem 0;
+        }
+      }
+    }
+    &::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgb(10 15 41 / 0);
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.28s;
+      transition-behavior: allow-discrete;
+    }
+    &[open]::backdrop {
+      background: rgb(10 15 41 / 0.45);
+      @starting-style {
+        background: rgb(10 15 41 / 0);
+      }
+    }
+  }
+
+  .funnel-bar {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: width 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  /* Isi demo muncul menurut langkahnya. Tempatnya sudah disediakan sejak awal, jadi halaman tidak bergeser. */
+  .reveal {
+    transition:
+      opacity 350ms ease-out,
+      translate 350ms ease-out,
+      visibility 0s;
+    @media (prefers-reduced-motion: reduce) {
+      transition-delay: 0s !important;
+    }
+    &[data-on="false"] {
+      visibility: hidden;
+      opacity: 0;
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 0.5rem;
+      }
+    }
+  }
+  .card-in {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: card-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+  }
+  /* Garis di kiri langkah: terisi selama langkahnya diputar */
+  .rail {
+    transform-origin: top;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rail var(--for) linear;
+    }
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes rail {
+  from {
+    transform: scaleY(0);
+  }
+}
 @keyframes dot-in {
   from {
     transform: scale(0);

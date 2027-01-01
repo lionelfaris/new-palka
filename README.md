@@ -50,7 +50,7 @@ Perilaku AI diatur di `src/server/ai/instructions.ts`, dan alatnya di `src/serve
 
 Sudah ada:
 
-- Halaman depan dengan contoh hasil dari `data/samples/`.
+- Halaman depan dan layar contoh untuk alur lengkapnya, lihat [Tampilan contoh](#tampilan-contoh).
 - Chat dengan Claude, Gemini, atau kata kunci saja.
 - Importir Inggris dari HMRC untuk semua kode HS, dan bulan apa saja mereka tercatat.
 - Nilai pasar Inggris, Belanda, dan Arab Saudi dari UN Comtrade.
@@ -60,18 +60,38 @@ Sudah ada:
 
 Belum ada: database, login, riwayat obrolan (hilang saat halaman dimuat ulang), daftar pembeli di luar Inggris, riset berbukti, skor, indikasi risiko, dan deploy. Urutannya ada di SPEC.md bagian 24.
 
+Skor, risiko, daftar, pesan, laporan, dan login baru ada sebagai layar contoh, belum sebagai fitur.
+
 Selama belum ada login, chat AI dimatikan di versi produksi supaya kunci API tidak dipakai orang lain.
 
 Sisa tugas B1 (Yermi): database, `src/lib/env.ts`, CI, dan deploy. Sisa tugas A1 (Maul): data kode HS, daftar sanksi, dan menyimpan hasil HMRC dan Comtrade ke database.
+
+## Tampilan contoh
+
+Halaman depan dan layar di bawah ini memakai data fiktif, supaya alurnya bisa dicoba sebelum fiturnya dibuat. Tidak ada yang dikirim ke server, dan perubahannya hilang saat halaman dimuat ulang. Data asli tetap di `/dashboard`.
+
+| Alamat | Isi |
+| --- | --- |
+| `/` | Halaman depan dengan penjelasan yang bisa diklik |
+| `/cari` | Pilih kode HS dan negara, lalu baca bukti, skor, dan risiko setiap prospek |
+| `/daftar` | Prospek yang disimpan beserta statusnya, bisa diunduh sebagai CSV |
+| `/pesan` | Draf pesan untuk satu buyer. Anda yang menyalin dan mengirimnya |
+| `/laporan` | Dari yang cocok, dihubungi, dibalas, sampai meeting |
+| `/masuk` | Tampilan masuk. Tombolnya langsung membuka `/cari` |
+
+Jangan deploy halaman depan ini dulu. Isinya menjanjikan fitur yang belum ada, dan harganya masih `Rp [angka]`.
 
 ## Letak kode
 
 ```text
 src/app/page.tsx            halaman depan
 src/app/(app)/dashboard/    halaman chat dan hasil
+src/app/(dummy)/            layar contoh: cari, daftar, pesan, laporan
+src/app/masuk/              tampilan masuk, juga contoh
 src/app/api/chat/           menerima pesan dan mengalirkan jawaban
 src/components/landing/     bagian halaman depan
 src/components/brand/       logo Kairou
+src/components/dummy/       isi layar contoh. Datanya di data.ts, ingatannya di store.ts
 src/components/chat/        layar awal, obrolan, dan kotak pesan
 src/components/dashboard/   tabel importir, nilai pasar, pilihan produk
 src/lib/                    nama aplikasi, daftar produk, alamat hasil, format angka, kontrak data

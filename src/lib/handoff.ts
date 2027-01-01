@@ -1,4 +1,4 @@
-// Pertanyaan dari halaman depan, dibawa ke layar obrolan. Sengaja tidak lewat URL: tautan yang dibagikan
+// Pertanyaan dari layar lain, dibawa ke layar obrolan. Sengaja tidak lewat URL: tautan yang dibagikan
 // tidak boleh langsung memanggil AI atas nama orang yang membukanya.
 let question: string | null = null;
 

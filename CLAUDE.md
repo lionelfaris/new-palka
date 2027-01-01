@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Palka
+# Kairou
 
 Mencarikan calon pembeli luar negeri untuk eksportir Indonesia, dengan bukti yang bisa dicek.
 Spesifikasi lengkap ada di SPEC.md. Baca hanya bagian yang disebut di tugas. Yang sudah dan belum dibuat ada di README.md.

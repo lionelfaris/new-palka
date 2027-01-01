@@ -108,7 +108,7 @@ const usage = {
 
 export const rulesModel: LanguageModelV4 = {
   specificationVersion: "v4",
-  provider: "palka",
+  provider: "kairou",
   modelId: "rules",
   supportedUrls: {},
   doGenerate() {

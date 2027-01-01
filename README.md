@@ -1,4 +1,4 @@
-# Palka
+# Kairou
 
 Mencarikan calon pembeli luar negeri untuk eksportir Indonesia, dengan bukti yang bisa dicek. Tulis produkmu di chat, lalu hasilnya tampil sebagai tabel di sebelahnya. Rancangan lengkapnya ada di [SPEC.md](SPEC.md).
 

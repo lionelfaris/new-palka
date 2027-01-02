@@ -18,9 +18,9 @@ Spesifikasi lengkap ada di SPEC.md. Baca hanya bagian yang disebut di tugas. Yan
 
 ## Perintah
 
-pnpm dev, pnpm typecheck, pnpm lint, pnpm test, pnpm build, pnpm check:api
+pnpm dev, pnpm typecheck, pnpm lint, pnpm test, pnpm build, pnpm check:api, pnpm db:generate, pnpm db:migrate
 
-Menyusul sesuai SPEC.md: pnpm eval, pnpm db:generate, pnpm db:migrate, pnpm sync <sumber>, pnpm admin:opt-outs
+Menyusul sesuai SPEC.md: pnpm eval, pnpm sync <sumber>, pnpm admin:opt-outs
 
 ## Cara kerja
 

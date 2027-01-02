@@ -990,7 +990,8 @@ Route API ditulis oleh pemilik layanan yang dipanggilnya. Kalau perlu mengubah f
 
 | Variabel | Isi | Nilai awal | Wajib |
 | --- | --- | --- | --- |
-| `DATABASE_URL` | Koneksi Postgres | – | Selalu |
+| `DATABASE_URL` | Koneksi Postgres untuk aplikasi. Di Supabase: transaction pooler, port 6543 | – | Selalu |
+| `DATABASE_MIGRATION_URL` | Koneksi untuk `pnpm db:migrate`. Di Supabase: session pooler, port 5432 | – | Saat migrasi |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Login | – | Selalu |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Login Google | – | Selalu |
 | `ALLOWED_EMAILS`, `CURATOR_EMAILS` | Daftar email, dipisah koma | – | Selalu |

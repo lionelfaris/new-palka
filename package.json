@@ -13,14 +13,18 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint",
     "test": "vitest run --project unit",
-    "check:api": "vitest run --project api"
+    "check:api": "vitest run --project api",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.129",
     "@ai-sdk/google": "4.0.150",
     "@ai-sdk/react": "4.0.219",
     "ai": "7.1.23",
+    "drizzle-orm": "0.45.4",
     "next": "16.5.3",
+    "postgres": "3.4.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
@@ -28,10 +32,12 @@
   },
   "devDependencies": {
     "@ai-sdk/provider": "4.0.43",
+    "@electric-sql/pglite": "0.6.4",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",

@@ -38,6 +38,18 @@ Tanpa kunci, chat hanya mengenali kata kunci dari 7 produk pilot. Untuk memakai 
 
 Di jatah gratis Gemini, Google boleh memakai isi obrolan untuk memperbaiki produknya. Jangan menulis data rahasia di sana.
 
+## Database
+
+Halaman yang ada belum memakai database, jadi bagian ini boleh dilewati kalau hanya ingin menjalankan aplikasi.
+
+1. Buat proyek di [Supabase](https://supabase.com/dashboard) dengan region Singapore, lalu matikan **Enable Data API**.
+2. Klik **Connect**, lalu salin dua alamatnya ke `.env.local` sesuai petunjuk di `.env.example`.
+3. Jalankan `pnpm db:migrate` untuk membuat tabelnya.
+
+Kalau mengubah `src/db/schema.ts`, jalankan `pnpm db:generate`, baca SQL di `src/db/migrations/`, lalu commit keduanya. Jangan mengubah migrasi yang sudah pernah dijalankan.
+
+Yang sudah ada baru sembilan tabel data: kode HS, angka pasar, importir, perusahaan, bukti, risiko, simpanan halaman, daftar sanksi, dan permintaan hapus. Tabel login, produk, riset, dan tindak lanjut menyusul.
+
 ## Cara kerja chat
 
 1. Pesan dikirim ke `/api/chat`. AI membaca pertanyaannya, lalu memilih alat: mencari kode HS, menampilkan importir, atau menampilkan nilai pasar.

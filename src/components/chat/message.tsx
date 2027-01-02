@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Markdown from "react-markdown";
+import { Trail } from "@/components/brand/trail";
 import type { ChatMessage } from "@/lib/chat";
 import { formatHs, formatNumber } from "@/lib/format";
 import { productOf, viewHref, type View } from "@/lib/view";
@@ -12,7 +13,7 @@ type Part = ChatMessage["parts"][number];
 export function Message({ message }: { message: ChatMessage }) {
   if (message.role === "user") {
     return (
-      <p className="mt-6 rounded-[3px] bg-white px-3 py-2 font-medium break-words whitespace-pre-wrap first:mt-0">
+      <p className="mt-6 ml-auto w-fit max-w-[88%] rounded-card rounded-br-[0.3rem] bg-midnight-soft px-4 py-2.5 font-medium break-words whitespace-pre-wrap first:mt-0">
         {message.parts.map((part) => (part.type === "text" ? part.text : "")).join("")}
       </p>
     );
@@ -98,7 +99,7 @@ function MessagePart({ part }: { part: Part }) {
   }
 }
 
-/** Satu langkah AI. Kotaknya sama dengan kotak di tabel: kosong berarti belum, terisi berarti sudah. */
+/** Satu langkah AI: jalur titik selama berjalan, satu titik penuh setelah selesai. */
 export function Step({
   part,
   running,
@@ -111,13 +112,15 @@ export function Step({
   const failed = part?.state === "output-error";
   const finished = part?.state === "output-available";
   return (
-    <p className="flex items-baseline gap-2.5 text-[0.9375rem]">
-      <span
-        aria-hidden
-        className={`size-3 shrink-0 translate-y-px rounded-[2px] border-2 ${
-          failed ? "border-caution" : finished ? "border-sea bg-sea" : "border-sea motion-safe:animate-pulse"
-        }`}
-      />
+    <p className="flex items-center gap-3 text-[0.9375rem]">
+      {failed || finished ? (
+        <span
+          aria-hidden
+          className={`size-2.5 shrink-0 rounded-full ${failed ? "border-2 border-coral-soft" : "bg-kertas"}`}
+        />
+      ) : (
+        <Trail />
+      )}
       <span className="min-w-0 break-words">{failed ? "Datanya belum bisa diambil" : finished ? done : `${running}…`}</span>
     </p>
   );
@@ -126,7 +129,7 @@ export function Step({
 function ResultLink({ view, children }: { view: View; children: React.ReactNode }) {
   const { setPane } = useChatSession();
   return (
-    <Link href={viewHref(view)} scroll={false} className="font-medium" onClick={() => setPane("result")}>
+    <Link href={viewHref(view)} scroll={false} className="font-bold" onClick={() => setPane("result")}>
       {children}
     </Link>
   );

@@ -1,13 +1,13 @@
-# Palka
+# Kairou
 
-Bangun "Palka", aplikasi web yang mencarikan calon pembeli luar negeri untuk eksportir Indonesia berdasarkan **produk** dan **bukti impor**. User menulis produknya, misalnya "briket arang tempurung kelapa", memilih negara tujuan, lalu mendapat sampai 20 perusahaan yang terbukti mengimpor, mendistribusikan, atau menjual produk itu. Setiap perusahaan disertai tautan sumber, alasan kecocokan, dan indikasi risiko.
+Bangun "Kairou", aplikasi web yang mencarikan calon pembeli luar negeri untuk eksportir Indonesia berdasarkan **produk** dan **bukti impor**. User menulis produknya, misalnya "briket arang tempurung kelapa", memilih negara tujuan, lalu mendapat sampai 20 perusahaan yang terbukti mengimpor, mendistribusikan, atau menjual produk itu. Setiap perusahaan disertai tautan sumber, alasan kecocokan, dan indikasi risiko.
 
-Palka dikerjakan dua orang, Maul dan Yermi, dengan target beta tertutup untuk 3–5 eksportir pada 17 Januari 2027. Urutan prioritasnya: bukti yang bisa dicek, data yang boleh dipakai, hasil yang jujur walaupun sedikit, mudah dipakai di HP, lalu kode yang rapi.
+Kairou dikerjakan dua orang, Maul dan Yermi, dengan target beta tertutup untuk 3–5 eksportir pada 17 Januari 2027. Urutan prioritasnya: bukti yang bisa dicek, data yang boleh dipakai, hasil yang jujur walaupun sedikit, mudah dipakai di HP, lalu kode yang rapi.
 
 | | |
 | --- | --- |
 | Versi | 1, 31 Desember 2026 |
-| Nama | "Palka" adalah nama kerja. Merek dan domainnya belum dicek |
+| Nama | "Kairou" adalah nama kerja. Merek dan domainnya belum dicek |
 | Menggantikan | `CLAUDE.md`, `contract.ts`, dan rencana versi Crustdata. Jangan dipakai bersamaan |
 | Bahasa | UI dan dokumen memakai bahasa Indonesia, nama di kode memakai bahasa Inggris |
 
@@ -63,7 +63,7 @@ Palka dikerjakan dua orang, Maul dan Yermi, dengan target beta tertutup untuk 3�
 - Mitra jarang diperiksa. Survei Crif yang dikutip pada 2022 menemukan lebih dari 80% eksportir dan importir tidak melakukan uji tuntas ([Katadata](https://katadata.co.id/tiakomalasari/berita/636b65cb44652/gpei-gandeng-perusahaan-italia-hindari-penipuan-mitra-ekspor-dan-impor)).
 - Alat yang ada menjawab pertanyaan lain. Apollo dan Lev8 mencari orang dan perusahaan secara umum. Alat data dagang seperti Volza menunjukkan catatan pengiriman, tetapi mulai sekitar US$1.500 atau Rp27 juta per tahun ([ulasan Volza](https://valueaddvc.com/tools/volza-review)).
 
-Palka harus menemukan calon pembeli dari produknya, menunjukkan buktinya, memberi tanda bahaya, dan membantu sampai kontak pertama.
+Kairou harus menemukan calon pembeli dari produknya, menunjukkan buktinya, memberi tanda bahaya, dan membantu sampai kontak pertama.
 
 ## 2. Hasil yang dikejar dan batasannya
 
@@ -71,7 +71,7 @@ Palka harus menemukan calon pembeli dari produknya, menunjukkan buktinya, member
 
 **Beta dianggap berhasil** kalau pada 31 Januari 2027:
 
-- Minimal 3 dari 5 pengguna menghubungi 5 perusahaan atau lebih dari hasil Palka.
+- Minimal 3 dari 5 pengguna menghubungi 5 perusahaan atau lebih dari hasil Kairou.
 - Minimal 80% perusahaan yang tampil dinilai pengguna "memang calon pembeli".
 - Tidak ada satu pun bukti karangan.
 - Minimal 2 pengguna membayar untuk riset berikutnya.
@@ -178,7 +178,7 @@ Angka 2025 juga sudah lengkap untuk ketiganya, dan bedanya mengecil:
 | Belanda | 6,31 | 0,90 | 12,36 | 13,8 kali |
 | Inggris | 1,23 | 1,07 | 1,89 | 1,8 kali |
 
-Penyebabnya bisa transit, perbedaan kode, atau perbedaan pencatatan. Palka wajib menampilkan kedua sisi dan menjelaskannya, bukan memilih angka yang lebih menarik.
+Penyebabnya bisa transit, perbedaan kode, atau perbedaan pencatatan. Kairou wajib menampilkan kedua sisi dan menjelaskannya, bukan memilih angka yang lebih menarik.
 
 ### 3.5 Arti temuan ini untuk desain
 
@@ -237,7 +237,7 @@ Di akhir, sebutkan temuan yang mengubah SPEC.md dan keputusan yang perlu kami am
 Tujuannya menjawab satu pertanyaan sebelum terlalu jauh membangun: **apakah eksportir mau membayar untuk daftar pembeli yang punya bukti?**
 
 1. Cari 5 eksportir briket atau turunan kelapa. Utamakan agregator dan trading company kecil, karena mereka mencari pembeli berulang kali. Sumbernya bisa direktori InaExport, asosiasi, atau kenalan.
-2. Kumpulkan sekitar 40 calon pembeli unik dengan tangan. Pakai aturan bukti di bagian 7, seolah-olah kalian adalah Palka.
+2. Kumpulkan sekitar 40 calon pembeli unik dengan tangan. Pakai aturan bukti di bagian 7, seolah-olah kalian adalah Kairou.
 3. Beri tiap eksportir 20 perusahaan yang paling cocok. Satu pembeli jangan diberikan ke lebih dari 3 eksportir, supaya mereka tidak dibanjiri penawaran.
 4. Dua sampai tiga hari kemudian, tanyakan mana yang berguna, mana yang salah, dan mana yang sudah dihubungi.
 5. Tawarkan daftar berikutnya dengan harga nyata. **[asumsi]** Coba Rp250.000 per daftar 20 pembeli.
@@ -272,8 +272,8 @@ Chat adalah pintu masuknya. Eksportir menulis produknya dengan bahasa biasa, lal
 
 1. Eksportir masuk dengan Google.
 2. Ia menulis produk: nama, deskripsi, kota asal, kapasitas per bulan, MOQ, dan sertifikat yang dimiliki. Hanya nama yang wajib.
-3. Palka menyarankan sampai 5 kode HS6 dengan alasannya. Eksportir memilih dan mengonfirmasi satu.
-4. Palka menampilkan negara pilot dengan angka impor, dua sisi pencatatan, dan ketersediaan bukti resmi. Eksportir memilih satu.
+3. Kairou menyarankan sampai 5 kode HS6 dengan alasannya. Eksportir memilih dan mengonfirmasi satu.
+4. Kairou menampilkan negara pilot dengan angka impor, dua sisi pencatatan, dan ketersediaan bukti resmi. Eksportir memilih satu.
 5. Riset berjalan di latar belakang. Halaman boleh ditutup.
 6. Kurator memeriksa hasil, paling lama satu hari kerja.
 7. Eksportir melihat sampai 20 perusahaan dan membuka panel bukti.
@@ -601,7 +601,7 @@ Indikasi risiko menjawab: "Apa yang harus dicek sebelum mengirim barang atau uan
 | `address_consistency` | Negara di situs dibandingkan dengan negara di registri | Berbeda negara 2 |
 | `identity_conflict` | Email atau telepon yang sama dipakai 3 nama perusahaan atau lebih | 2 |
 
-Pemeriksaan yang tidak bisa dijalankan dicatat `unknown` dengan tingkat 0, dan tetap ditampilkan sebagai "belum bisa diperiksa". Palka hanya memeriksa nama perusahaan. Pemilik dan direkturnya tidak diperiksa, dan panel bukti harus mengatakannya.
+Pemeriksaan yang tidak bisa dijalankan dicatat `unknown` dengan tingkat 0, dan tetap ditampilkan sebagai "belum bisa diperiksa". Kairou hanya memeriksa nama perusahaan. Pemilik dan direkturnya tidak diperiksa, dan panel bukti harus mengatakannya.
 
 | Hasil | Aturan, dibaca dari atas | Teks di UI |
 | --- | --- | --- |
@@ -780,14 +780,14 @@ Prinsip tampilan: bukti dan angka menjadi pusat perhatian, padat tetapi mudah di
 | Jadi pesanan | `won` | Ada purchase order |
 | Gagal | `lost` | Wajib pilih alasan: bukan pembeli, produk tidak cocok, harga, tidak menjawab, mencurigakan, atau lainnya |
 
-Setiap perubahan disimpan di `follow_up_events`. Data inilah yang nanti membedakan Palka dari alat lain.
+Setiap perubahan disimpan di `follow_up_events`. Data inilah yang nanti membedakan Kairou dari alat lain.
 
 ### 15.3 Keadaan dan teks
 
 | Keadaan | Teks |
 | --- | --- |
-| Belum ada produk | Tulis produk yang kamu ekspor. Kami bantu cari kode dan pembelinya. |
-| Riset dimulai | Riset berjalan, biasanya kurang dari 8 menit. Kamu boleh menutup halaman ini. |
+| Belum ada produk | Tulis produk yang Anda ekspor. Kami bantu cari kode dan pembelinya. |
+| Riset dimulai | Riset berjalan, biasanya kurang dari 8 menit. Anda boleh menutup halaman ini. |
 | Menunggu kurasi | Kami menemukan {n} kandidat dan sedang memeriksa buktinya satu per satu. Hasilnya siap paling lama satu hari kerja. |
 | Hasil kurang dari 20 | Hanya {n} perusahaan yang buktinya cukup kuat. Kami tidak menambahkan yang meragukan. |
 | Tidak ada hasil | Belum ada perusahaan dengan bukti cukup di {negara}. Coba kode tetangga {hs} atau negara lain. |
@@ -895,8 +895,8 @@ Tulis test untuk `http://127.0.0.1`, `http://169.254.169.254`, `http://[::1]`, `
 Ini pegangan awal, bukan nasihat hukum. Verifikasi ke sumber resmi di Fase 0.
 
 - Ikuti prinsip UU PDP: ambil data seperlunya, pakai sesuai tujuan, batasi masa simpan, dan hapus bila diminta.
-- Palka hanya menyimpan data badan usaha dan kontak umumnya.
-- Palka tidak mengirim email. Eksportir mengirim sendiri dari alamatnya, satu per satu.
+- Kairou hanya menyimpan data badan usaha dan kontak umumnya.
+- Kairou tidak mengirim email. Eksportir mengirim sendiri dari alamatnya, satu per satu.
 
 | Negara | Pegangan awal untuk email penawaran ke perusahaan | Status |
 | --- | --- | --- |
@@ -1005,7 +1005,7 @@ Route API ditulis oleh pemilik layanan yang dipanggilnya. Kalau perlu mengubah f
 | `LLM_MODEL_SMART` | Model pintar | `claude-sonnet-5-6` | Mode `live` |
 | `TRIGGER_SECRET_KEY` | Trigger.dev | – | Mode `live` |
 | `COMPANIES_HOUSE_API_KEY` | Registri Inggris | – | Mode `live` |
-| `BOT_USER_AGENT` | Identitas pengambil halaman | `PalkaBot/0.1 (+URL halaman penjelasan)` | Mode `live` |
+| `BOT_USER_AGENT` | Identitas pengambil halaman | `KairouBot/0.1 (+URL halaman penjelasan)` | Mode `live` |
 | `SENTRY_DSN` | Pemantauan | – | Produksi |
 | `COMTRADE_API_KEY` | Untuk kuota sinkron yang lebih besar | – | Opsional |
 | `FEEDBACK_URL` | Tautan masukan beta | – | Opsional |
@@ -1066,12 +1066,12 @@ Jalankan dengan `pnpm eval`. Laporkan angka sebenarnya, daftar yang salah, dan p
 
 ### 22.4 Pembanding
 
-Untuk produk dan negara yang sama, bandingkan Palka dengan:
+Untuk produk dan negara yang sama, bandingkan Kairou dengan:
 
 1. satu permintaan ke chatbot umum: "Carikan 20 pembeli briket arang tempurung di Inggris"
 2. pencarian manual oleh kalian selama 60 menit
 
-Catat jumlah perusahaan yang nyata, jumlah yang benar pembeli, jumlah bukti yang bisa dibuka, dan waktunya. Kalau Palka tidak lebih baik dari nomor 1, jangan buka beta.
+Catat jumlah perusahaan yang nyata, jumlah yang benar pembeli, jumlah bukti yang bisa dibuka, dan waktunya. Kalau Kairou tidak lebih baik dari nomor 1, jangan buka beta.
 
 ## 23. Biaya
 
@@ -1333,7 +1333,7 @@ Berkas: layar 1, 11, dan 12 di 15.1, `server/privacy/`, dan Sentry. Selesai kala
 Buat saat tugas B1, dan jaga tetap pendek:
 
 ```markdown
-# Palka
+# Kairou
 
 Mencarikan calon pembeli luar negeri untuk eksportir Indonesia, dengan bukti yang bisa dicek.
 Spesifikasi lengkap ada di SPEC.md. Baca hanya bagian yang disebut di tugas.
@@ -1367,7 +1367,7 @@ pnpm dev, pnpm typecheck, pnpm lint, pnpm test, pnpm build, pnpm check:api, pnpm
 | Hasil banyak yang bukan pembeli | Kepercayaan hilang sejak hari pertama | Validator, kurasi, dan aturan "tampilkan 8 kalau hanya 8 yang kuat" |
 | Situs Arab Saudi sedikit dan banyak memakai media sosial | Hasil tipis di pasar terbesar | Ukur di Fase 0. Kalau tipis, katakan ke user dan pertimbangkan data berlisensi |
 | Ketentuan sumber berubah | Data tidak boleh dipakai | Daftar sumber terpusat, semua sumber bisa dimatikan satu per satu |
-| Pembeli dibanjiri penawaran dari banyak user | Nama Palka rusak | Selama beta hanya 5 user. Setelahnya, batasi berapa user yang mendapat pembeli yang sama |
+| Pembeli dibanjiri penawaran dari banyak user | Nama Kairou rusak | Selama beta hanya 5 user. Setelahnya, batasi berapa user yang mendapat pembeli yang sama |
 | Perusahaan keberatan datanya tampil | Keluhan dan risiko hukum | Hanya data badan usaha, formulir hapus, dan `opt_outs` |
 | Salah menandai perusahaan sebagai berisiko | Merugikan perusahaan itu | Selalu tampilkan alasan dan sumber, pakai kata "indikasi", dan sediakan cara mengoreksi |
 | Biaya AI melonjak | Tagihan tak terduga | Batas per riset dan per hari, dicek sebelum memanggil |
@@ -1382,7 +1382,7 @@ pnpm dev, pnpm typecheck, pnpm lint, pnpm test, pnpm build, pnpm check:api, pnpm
 1. Apakah pilotnya tetap briket arang tempurung, atau ada komoditas lain yang eksportirnya sudah kalian kenal?
 2. Apakah 4 jam per hari per orang realistis bersama TA, magang, dan mengajar?
 3. Siapa yang mengurasi, dan berapa lama per hari?
-4. Apakah nama "Palka" dipakai? Cek merek di PDKI dan domainnya dulu.
+4. Apakah nama "Kairou" dipakai? Cek merek di PDKI dan domainnya dulu.
 5. Siapa yang menanggung biaya API selama beta, dan berapa batasnya?
 
 ### 26.2 Untuk eksportir
@@ -2329,7 +2329,7 @@ export const isPublicIp = (ip: string) => {
 
 /** `lookup` dan `isAllowedIp` hanya diganti di test. */
 export function createSafeFetch({
-  lookup = dnsLookup, isAllowedIp = isPublicIp, userAgent = process.env.BOT_USER_AGENT ?? "PalkaBot/0.1",
+  lookup = dnsLookup, isAllowedIp = isPublicIp, userAgent = process.env.BOT_USER_AGENT ?? "KairouBot/0.1",
   timeoutMs = 10_000, maxBytes = 2_000_000, maxRedirects = 5,
 } = {}) {
   const agent = new Agent({

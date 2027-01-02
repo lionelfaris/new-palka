@@ -37,4 +37,4 @@ export function ModeNote({ mode }: { mode: ChatMode }) {
   );
 }
 
-const Note = ({ children }: { children: React.ReactNode }) => <p className="mt-2 text-sm text-ink-soft">{children}</p>;
+const Note = ({ children }: { children: React.ReactNode }) => <p className="mt-2 text-sm text-soft">{children}</p>;

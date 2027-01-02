@@ -16,13 +16,13 @@ export function Results({ view }: { view: View }) {
   const products = PRODUCTS.includes(product) ? PRODUCTS : [product, ...PRODUCTS];
 
   return (
-    <div className="px-4 pt-5 pb-10 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-rule">
-        <div className="order-last flex items-center gap-3 pb-3 @max-table:order-first @max-table:w-full @max-table:pb-0">
+    <div className="px-4 pt-4 pb-10 sm:px-8 sm:pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        <div className="order-last flex min-w-0 items-center gap-2 @max-compact:w-full">
           <ProductSelect products={products} view={view} />
           <RefreshButton hs6={view.hs6} />
         </div>
-        <nav aria-label="Jenis hasil" className="flex gap-7">
+        <nav aria-label="Jenis hasil" className="flex rounded-full bg-kertas p-1 @max-compact:w-full">
           <TabLink view={view} tab="importers">
             Importir Inggris
           </TabLink>
@@ -33,7 +33,7 @@ export function Results({ view }: { view: View }) {
       </div>
 
       {isSampleMode() && (
-        <p className="mt-6 border-l-4 border-caution pl-3">
+        <p className="mt-5 rounded-card bg-coral-soft px-4 py-3">
           Data contoh dari folder data/samples, bukan hasil mengambil langsung dari API.
         </p>
       )}
@@ -63,7 +63,7 @@ function TabLink({ view, tab, children }: { view: View; tab: View["tab"]; childr
       href={viewHref({ ...view, tab })}
       scroll={false}
       aria-current={view.tab === tab ? "page" : undefined}
-      className="-mb-px border-b-4 border-transparent pb-2 font-medium text-ink-soft no-underline hover:border-rule aria-[current=page]:border-ink aria-[current=page]:text-ink"
+      className="flex-1 rounded-full px-4.5 py-1.5 text-center text-[0.9375rem] font-semibold whitespace-nowrap text-soft no-underline hover:text-midnight aria-[current=page]:bg-midnight aria-[current=page]:text-kertas"
     >
       {children}
     </Link>

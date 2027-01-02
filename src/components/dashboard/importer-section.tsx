@@ -14,7 +14,7 @@ export async function ImporterSection({ product, view }: { product: Product; vie
   if (importers.length === 0) {
     return (
       <section>
-        <h1 className="text-2xl leading-tight font-bold sm:text-3xl">
+        <h1 className="text-2xl leading-tight font-extrabold text-midnight sm:text-[2rem]">
           Belum ada catatan impor {product.inSentence} di Inggris dalam setahun terakhir.
         </h1>
         <p className="mt-3 max-w-prose">Coba produk lain, atau tanyakan apakah barangnya tercatat di kode HS lain.</p>
@@ -25,11 +25,16 @@ export async function ImporterSection({ product, view }: { product: Product; vie
 
   return (
     <section>
-      <h1 className="max-w-[24em] text-2xl leading-tight font-bold sm:text-3xl">
+      <h1 className="max-w-[25em] text-2xl leading-[1.25] font-extrabold text-midnight sm:text-[2rem]">
         {formatNumber(importers.length)} perusahaan di Inggris mengimpor {product.inSentence},{" "}
-        {regular > 0 ? `${formatNumber(regular)} di antaranya rutin` : "tetapi belum ada yang rutin"}.
+        {regular > 0 ? (
+          <span className="stabilo">{formatNumber(regular)} di antaranya rutin</span>
+        ) : (
+          "tetapi belum ada yang rutin"
+        )}
+        .
       </h1>
-      <p className="mt-3 max-w-prose">
+      <p className="mt-3 max-w-[70ch] text-[0.9375rem] text-soft">
         Dihitung dari {monthLong(window[0])} sampai {monthLong(window[window.length - 1])}. Rutin berarti tercatat di{" "}
         {REGULAR_MONTHS} bulan atau lebih. Catatan bea cukai ini membuktikan perusahaan itu mengimpor kode{" "}
         {formatHs(product.hs6)} pada bulan tersebut, tetapi tidak menyebut negara asal atau jumlahnya.
@@ -45,7 +50,7 @@ export async function ImporterSection({ product, view }: { product: Product; vie
       />
 
       {hiddenPersons > 0 && (
-        <p className="mt-4 max-w-prose text-sm text-ink-soft">
+        <p className="mt-4 max-w-prose text-sm text-soft">
           {hiddenPersons} importir lain tercatat atas nama perorangan, jadi tidak ditampilkan.
         </p>
       )}

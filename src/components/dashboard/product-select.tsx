@@ -11,10 +11,10 @@ export function ProductSelect({ products, view }: { products: readonly Product[]
   const [selected, setSelected] = useOptimistic(view.hs6);
 
   return (
-    <label className="min-w-0">
+    <label className="min-w-0 @max-compact:flex-1">
       <span className="sr-only">Produk</span>
       <select
-        className="w-full rounded-[3px] border border-ink bg-white py-1.5 pr-2 pl-3 font-medium"
+        className="select-pill w-full rounded-full border-[1.5px] border-edge py-2 pl-4 text-[0.9375rem] font-semibold text-midnight hover:border-midnight"
         value={selected}
         onChange={(event) => {
           const hs6 = event.target.value;

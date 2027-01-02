@@ -5,7 +5,7 @@ import { buttonClass } from "./button";
 
 function SourceError({ title }: { title: string }, { retry }: ErrorInfo) {
   return (
-    <section role="alert" className="border-l-4 border-caution pl-4">
+    <section role="alert" className="rounded-card bg-coral-soft p-5">
       <h2 className="text-lg font-bold">{title}</h2>
       <p className="mt-1 max-w-prose">
         Sumbernya tidak menjawab atau sedang membatasi permintaan. Tunggu sekitar satu menit, lalu coba lagi.

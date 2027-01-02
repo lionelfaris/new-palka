@@ -1,5 +1,5 @@
 /** Nama aplikasi. Ganti di sini saja kalau namanya berubah. */
-export const APP_NAME = "Palka";
+export const APP_NAME = "Kairou";
 
 export type Product = {
   hs6: string;

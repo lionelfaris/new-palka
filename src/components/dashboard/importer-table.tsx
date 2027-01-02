@@ -5,6 +5,7 @@ import { useChatSession } from "@/components/chat/chat-provider";
 import { filterImporters } from "@/lib/filter-importers";
 import { formatNumber, monthLong, monthShort, splitMonth } from "@/lib/format";
 import type { Importer } from "@/server/importers/summarize";
+import { buttonClass } from "./button";
 
 const FIRST_ROWS = 20;
 const BAR_MAX_PX = 36;
@@ -54,8 +55,8 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
 
   return (
     <>
-      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <fieldset className="flex">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <fieldset className="flex rounded-full bg-kertas p-1 @max-compact:w-full">
           <legend className="sr-only">Importir yang ditampilkan</legend>
           <FilterOption checked={!onlyRegular} onSelect={() => setOnlyRegular(false)}>
             Semua ({formatNumber(importers.length)})
@@ -70,7 +71,7 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Cari nama atau kota"
           aria-label="Cari nama atau kota"
-          className="w-60 rounded-[3px] border border-ink bg-white px-3 py-1.5 placeholder:text-ink-soft @max-compact:w-full"
+          className="w-60 rounded-full border-[1.5px] border-edge bg-white px-4 py-2 text-[0.9375rem] placeholder:text-soft @max-compact:w-full"
         />
       </div>
 
@@ -81,16 +82,16 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
           </caption>
           <thead>
             <tr className="counts">
-              <td className="@max-table:hidden" />
               <th scope="row">Importir per bulan</th>
+              <td className="blank @max-table:hidden" />
               {counts.map((count, i) => (
                 <td key={months[i]} className="month">
                   {count}
                   <span className="bar" style={{ height: `${(count / highest) * BAR_MAX_PX}px` }} />
                 </td>
               ))}
-              <td />
-              <td className="@max-table:hidden" />
+              <td className="blank" />
+              <td className="blank @max-table:hidden" />
             </tr>
             <tr className="scale">
               <th scope="col">Perusahaan</th>
@@ -118,7 +119,7 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
         {tip && (
           <p
             aria-hidden
-            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-[3px] bg-ink px-2.5 py-1.5 text-sm whitespace-nowrap text-white"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-xl bg-midnight px-3 py-2 text-sm whitespace-nowrap text-kertas"
             style={{ left: tip.x, top: tip.y - 4 }}
           >
             <strong className="block font-bold">{tip.recorded ? "Mengimpor" : "Tidak ada catatan"}</strong>
@@ -132,7 +133,7 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
           Tidak ada perusahaan yang cocok.{" "}
           <button
             type="button"
-            className="font-medium underline underline-offset-3"
+            className="font-bold underline underline-offset-3"
             onClick={() => {
               setQuery("");
               setOnlyRegular(false);
@@ -145,7 +146,7 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
       {matches.length > FIRST_ROWS && (
         <button
           type="button"
-          className="mt-4 font-medium underline decoration-rule decoration-2 underline-offset-3 hover:decoration-current"
+          className={`mt-5 ${buttonClass}`}
           onClick={() => setShowAll(!showAll)}
         >
           {showAll ? `Tampilkan ${FIRST_ROWS} teratas saja` : `Tampilkan semua ${formatNumber(matches.length)} perusahaan`}
@@ -157,7 +158,7 @@ function Table({ window: months, importers, regular, canAsk, ...initial }: Props
 
 function FilterOption(props: { checked: boolean; onSelect: () => void; children: React.ReactNode }) {
   return (
-    <label className="-ml-px cursor-pointer border border-ink px-3 py-1.5 first-of-type:rounded-l-[3px] last-of-type:rounded-r-[3px] has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea">
+    <label className="flex-1 cursor-pointer rounded-full border-[1.5px] border-transparent px-4 py-1 text-center text-[0.9375rem] font-semibold whitespace-nowrap text-soft has-checked:border-midnight has-checked:bg-white has-checked:text-midnight has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
       <input type="radio" name="importir" className="sr-only" checked={props.checked} onChange={props.onSelect} />
       {props.children}
     </label>
@@ -192,21 +193,32 @@ function ImporterRow({ importer, months, canAsk }: { importer: Importer; months:
   return (
     <tr>
       <th scope="row" className="pr-3">
-        <span className="font-medium">{importer.name}</span>
-        <span className="mt-0.5 block text-ink-soft @table:hidden">
+        <span className="mr-2 font-bold">{importer.name}</span>
+        {importer.regular && (
+          <span className="inline-block rounded-full bg-coral-soft px-2.5 py-0.5 text-xs font-bold">Rutin</span>
+        )}
+        <span className="mt-0.5 block text-soft @table:hidden">
           <Location importer={importer} /> <EvidenceLink importer={importer} />{" "}
           {canAsk && <AskButton importer={importer} />}
         </span>
       </th>
-      <td className="pr-3 whitespace-nowrap text-ink-soft @max-table:hidden">
+      <td className="pr-3 whitespace-nowrap text-soft @max-table:hidden">
         <Location importer={importer} />
       </td>
-      {months.map((month) => {
+      {months.map((month, i) => {
         const recorded = importer.months.includes(month);
         return (
-          <td key={month} className="month" data-month={month} data-recorded={recorded}>
+          <td
+            key={month}
+            className={`month ${recorded && importer.months.includes(months[i + 1]) ? "joined" : ""}`}
+            data-month={month}
+            data-recorded={recorded}
+          >
             <span className={recorded ? "mark" : "none"} />
             <span className="sr-only">{recorded ? "mengimpor" : "tidak ada"}</span>
+            <span aria-hidden className="letter">
+              {monthShort(month)[0]}
+            </span>
           </td>
         );
       })}
@@ -224,7 +236,7 @@ function AskButton({ importer: { name, town } }: { importer: Importer }) {
     <button
       type="button"
       disabled={busy}
-      className="ml-2 font-medium underline decoration-rule decoration-2 underline-offset-3 hover:decoration-current disabled:cursor-default disabled:text-ink-soft"
+      className="ml-2 font-semibold text-midnight underline decoration-edge decoration-[1.5px] underline-offset-3 hover:decoration-current disabled:cursor-default disabled:text-soft"
       onClick={() => send(`Cari tahu tentang ${name}${town ? ` di ${town}` : ""}: bidang usahanya apa dan apa situs webnya?`)}
     >
       Tanya AI<span className="sr-only"> tentang {name}</span>
@@ -245,7 +257,7 @@ function Location({ importer: { town, postcode } }: { importer: Importer }) {
 
 function EvidenceLink({ importer }: { importer: Importer }) {
   return (
-    <a href={importer.evidenceUrl} target="_blank" rel="noreferrer">
+    <a className="font-semibold text-midnight" href={importer.evidenceUrl} target="_blank" rel="noreferrer">
       HMRC<span className="sr-only"> untuk {importer.name}, buka di tab baru</span>
     </a>
   );

@@ -3,8 +3,9 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useRouter } from "next/navigation";
-import { createContext, use, useEffect, useRef, useState } from "react";
+import { createContext, use, useEffect, useEffectEvent, useRef, useState } from "react";
 import type { ChatMessage } from "@/lib/chat";
+import { takeQuestion } from "@/lib/handoff";
 import { viewHref } from "@/lib/view";
 
 type Session = {
@@ -51,6 +52,19 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     if (results.length > followed.current && latestHref) router.push(latestHref, { scroll: false });
     followed.current = results.length;
   }, [results.length, latestHref, router]);
+
+  // Pertanyaan yang ditulis di halaman depan memulai obrolan baru di sini.
+  const askFromHome = useEffectEvent(() => {
+    const question = takeQuestion();
+    if (!question) return;
+    chat.setMessages([]);
+    void chat.sendMessage({ text: question });
+  });
+  useEffect(() => {
+    // Ditunda sebentar: useChat menghentikan pesan saat React memasang ulang komponen di mode pengembangan.
+    const timer = setTimeout(askFromHome);
+    return () => clearTimeout(timer);
+  }, []);
 
   const session: Session = {
     messages: chat.messages,

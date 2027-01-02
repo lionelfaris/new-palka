@@ -18,12 +18,13 @@ export function Composer({ placeholder, submitLabel, large = false }: Props) {
 
   function submit() {
     const text = draft.trim();
-    if (text && !busy) send(text);
+    if (!text) input.current?.focus();
+    else if (!busy) send(text);
   }
 
   return (
     <form
-      className="rounded-[3px] border border-ink bg-white has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-sea"
+      className={`bg-white text-ink has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-focus ${large ? "rounded-panel" : "rounded-card"}`}
       onSubmit={(event) => {
         event.preventDefault();
         submit();
@@ -46,13 +47,13 @@ export function Composer({ placeholder, submitLabel, large = false }: Props) {
           event.preventDefault();
           submit();
         }}
-        className={`field-sizing-content block max-h-52 w-full resize-none bg-transparent placeholder:text-ink-soft focus-visible:outline-none ${large ? "min-h-28 px-5 pt-4 text-lg" : "min-h-16 px-3 pt-2.5"}`}
+        className={`field-sizing-content on-light block max-h-52 w-full resize-none bg-transparent placeholder:text-soft focus-visible:outline-none ${large ? "min-h-28 px-5.5 pt-5 text-lg" : "min-h-16 px-4 pt-3"}`}
       />
-      <div className={`flex justify-end ${large ? "p-3" : "p-2"}`}>
+      <div className={`on-light flex justify-end ${large ? "p-3" : "p-2"}`}>
         {busy ? (
           <button
             type="button"
-            className="rounded-[3px] border border-ink px-3 py-1.5 font-medium hover:bg-water"
+            className="rounded-full border-[1.5px] border-midnight px-5 py-2 font-bold text-midnight hover:bg-kertas"
             onClick={stop}
           >
             Hentikan
@@ -60,8 +61,7 @@ export function Composer({ placeholder, submitLabel, large = false }: Props) {
         ) : (
           <button
             type="submit"
-            disabled={!draft.trim()}
-            className={`rounded-[3px] border border-transparent bg-ink font-medium text-white hover:bg-sea disabled:cursor-default disabled:bg-rule disabled:text-ink-soft ${large ? "px-5 py-2.5 text-lg" : "px-3 py-1.5"}`}
+            className={`rounded-full bg-midnight font-bold text-kertas transition-colors hover:bg-midnight-soft ${large ? "px-6 py-3" : "px-5 py-2 text-[0.9375rem]"}`}
           >
             {submitLabel}
           </button>

@@ -6,9 +6,10 @@ import { buttonClass } from "@/components/dashboard/button";
 import { mainButtonClass } from "./classes";
 import { countryName, prospectById, type Prospect } from "./data";
 import { Icon } from "./icons";
-import { CHECK_LABEL, EVIDENCE_LABEL, fitLabel, ROLE_LABEL, SCORE_PARTS } from "./labels";
+import { ROLE_LABEL } from "./labels";
 import { canWriteTo } from "./message";
-import { Buyer, MonthTrack, Risk, StatusPill } from "./parts";
+import { Buyer, StatusPill } from "./parts";
+import { Reasons, RiskChecks, Score, sectionClass } from "./prospect-sections";
 import { remove, save, statusOf, useDummy, writeTo } from "./store";
 
 /** Panel bukti di sisi kanan. Dipakai di Cari prospek dan di Daftar. */
@@ -59,8 +60,6 @@ export function useProspectPanel() {
   return { panel, open };
 }
 
-const h2 = "text-lg font-extrabold text-midnight";
-
 function Evidence(props: { titleId: string; prospect: Prospect; onClose: () => void }) {
   const { prospect } = props;
   const router = useRouter();
@@ -89,83 +88,12 @@ function Evidence(props: { titleId: string; prospect: Prospect; onClose: () => v
       </header>
 
       <div className="flex-1 space-y-9 px-5 py-7 sm:px-8">
-        <section>
-          <h2 className={h2}>Kenapa dihubungi</h2>
-          {prospect.months && (
-            <figure className="mt-4">
-              <MonthTrack months={prospect.months} />
-              <figcaption className="mt-2 text-sm text-soft">Bulan impor, November 2025 sampai Oktober 2026</figcaption>
-            </figure>
-          )}
-          <ul className="mt-4 divide-y divide-pasir border-y border-pasir">
-            {prospect.evidence.map((item) => (
-              <li key={item.id} className="py-4">
-                <p className="font-bold text-midnight">{item.summary}</p>
-                {item.quote && (
-                  <blockquote lang="en" className="mt-2 rounded-card bg-kertas px-4 py-3">
-                    “{item.quote}”
-                  </blockquote>
-                )}
-                <p className="mt-2 text-sm text-soft">
-                  {EVIDENCE_LABEL[item.type]} (contoh), dibaca 28 Desember 2026
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-soft">Di versi jadi, setiap bukti punya tautan ke halaman sumbernya.</p>
-        </section>
+        <Reasons prospect={prospect} title="Kenapa dihubungi" />
+        <Score prospect={prospect} />
+        <RiskChecks prospect={prospect} />
 
         <section>
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className={h2}>Skor kecocokan</h2>
-            <p className="font-bold text-midnight">
-              <span className="font-mono text-xl font-medium">{prospect.matchScore}</span> {fitLabel(prospect.matchScore)}
-            </p>
-          </div>
-          <dl className="mt-4 space-y-3">
-            {SCORE_PARTS.map(({ key, label, max }) => (
-              <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5">
-                <dt>{label}</dt>
-                <dd className="font-mono text-sm">
-                  {prospect.scoreParts[key]}
-                  <span className="text-soft">
-                    <span aria-hidden>/</span>
-                    <span className="sr-only"> dari </span>
-                    {max}
-                  </span>
-                </dd>
-                <div aria-hidden className="col-span-2 h-1.5 overflow-hidden rounded-full bg-pasir">
-                  <div
-                    className="h-full rounded-full bg-midnight"
-                    style={{ width: `${(prospect.scoreParts[key] / max) * 100}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section>
-          <h2 className={h2}>Indikasi risiko</h2>
-          <p className="mt-2 font-semibold">
-            <Risk prospect={prospect} full />
-          </p>
-          <ul className="mt-4 divide-y divide-pasir border-y border-pasir">
-            {prospect.riskChecks.map((check) => (
-              <li key={check.code} className="grid gap-x-5 py-3 @compact:grid-cols-[13rem_1fr]">
-                <span className={`font-semibold ${check.result === "flag" ? "text-danger" : ""}`}>
-                  {CHECK_LABEL[check.code]}
-                  {check.result === "flag" && ": perlu dicek"}
-                </span>
-                <span className={check.result === "unknown" ? "text-soft" : ""}>{check.detail}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-soft">Yang diperiksa hanya perusahaannya, bukan pemilik atau direkturnya.</p>
-        </section>
-
-        <section>
-          <h2 className={h2}>Siapa yang dihubungi</h2>
+          <h2 className={sectionClass}>Siapa yang dihubungi</h2>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-card border border-pasir p-4">
             <Buyer prospect={prospect} />
             <p className="text-sm">

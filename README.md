@@ -60,7 +60,7 @@ Sudah ada:
 
 Belum ada: database, login, riwayat obrolan (hilang saat halaman dimuat ulang), daftar pembeli di luar Inggris, riset berbukti, skor, indikasi risiko, dan deploy. Urutannya ada di SPEC.md bagian 24.
 
-Skor, risiko, daftar, pesan, laporan, dan login baru ada sebagai layar contoh, belum sebagai fitur.
+Skor, risiko, daftar, pesan, laporan, login, dan dashboard admin baru ada sebagai layar contoh, belum sebagai fitur.
 
 Selama belum ada login, chat AI dimatikan di versi produksi supaya kunci API tidak dipakai orang lain.
 
@@ -68,7 +68,7 @@ Sisa tugas B1 (Yermi): database, `src/lib/env.ts`, CI, dan deploy. Sisa tugas A1
 
 ## Tampilan contoh
 
-Halaman depan dan layar di bawah ini memakai data fiktif, supaya alurnya bisa dicoba sebelum fiturnya dibuat. Tidak ada yang dikirim ke server, dan perubahannya hilang saat halaman dimuat ulang. Data asli tetap di `/dashboard`.
+Halaman depan dan layar di bawah ini memakai data fiktif, supaya alurnya bisa dicoba sebelum fiturnya dibuat. Tidak ada yang dikirim ke server, dan perubahannya hilang saat halaman dimuat ulang. Yang diingat browser hanya akun contoh yang sedang masuk. Data asli tetap di `/dashboard`.
 
 | Alamat | Isi |
 | --- | --- |
@@ -78,9 +78,31 @@ Halaman depan dan layar di bawah ini memakai data fiktif, supaya alurnya bisa di
 | `/daftar` | Prospek yang disimpan beserta statusnya, bisa diunduh sebagai CSV |
 | `/pesan` | Draf pesan untuk satu buyer. Anda yang menyalin dan mengirimnya |
 | `/laporan` | Dari yang cocok, dihubungi, dibalas, sampai meeting |
-| `/masuk` | Tampilan masuk. Tombolnya langsung membuka `/cari` |
+| `/masuk` | Masuk dengan akun contoh: eksportir, admin, atau email yang belum diundang |
+| `/admin` | Yang menunggu keputusan, lalu kondisi web: pemakaian, biaya, layanan, dan error |
+| `/admin/kurasi` | Memeriksa bukti setiap perusahaan, menyetujui atau menolaknya, lalu menerbitkan hasilnya |
+| `/admin/pengguna` | Mengundang email, mengubah peran, dan mencabut akses |
+| `/admin/biaya` | Biaya 14 hari, dan mencoba batas biaya atau kuota lain sebelum disimpan |
+| `/admin/hapus` | Permintaan hapus dari perusahaan yang tercantum |
+
+Layar admin hanya terbuka untuk akun admin, tetapi pemeriksaannya baru di browser dan bisa dilewati siapa saja. Sebelum memakai data asli, pindahkan ke server di setiap permintaan (SPEC.md bagian 18.1, tugas B2). SPEC.md bagian 5 juga menulis bahwa beta belum punya layar admin, jadi putuskan dulu apakah layar ini ikut dibuat.
 
 Jangan deploy halaman depan ini dulu. Isinya menjanjikan fitur yang belum ada, dan harganya hanya contoh. Nama, harga, dan isi paket diatur di `src/components/landing/plans.ts`.
+
+### Melihat halaman error
+
+| Yang ingin dilihat | Caranya |
+| --- | --- |
+| Halaman tidak ada (404) | Buka alamat yang tidak ada, misalnya `/tidak-ada` |
+| Satu halaman gagal dimuat | Buka `/uji-error` |
+| Satu layar gagal, menunya tetap jalan | Di `/cari`, tulis produk dengan kata `rusak`, misalnya "kopi rusak" |
+| Riset gagal | Di `/cari`, tulis produk dengan kata `gagal`, lalu tekan "Cari prospek" |
+| Riset dijeda karena batas biaya | Di `/admin/biaya`, simpan batas US$2, lalu tekan "Layar eksportir" di menu kiri |
+| Kuota orangnya habis | Di `/admin/biaya`, simpan kuota 1 riset, tekan "Keluar", lalu masuk sebagai eksportir |
+| Email belum diundang, atau Google tidak menjawab | Di `/masuk`, tekan "Masuk dengan Google", lalu pilih salah satu |
+| Bukan admin | Masuk sebagai eksportir, lalu buka `/admin` |
+
+Saat `pnpm dev`, Next.js menambahkan tanda error miliknya sendiri di pojok bawah. Tanda itu tidak ada di `pnpm start`.
 
 ## Letak kode
 
@@ -89,10 +111,15 @@ src/app/(public)/           halaman depan dan harga
 src/app/(app)/dashboard/    halaman chat dan hasil
 src/app/(dummy)/            layar contoh: cari, daftar, pesan, laporan
 src/app/masuk/              tampilan masuk, juga contoh
+src/app/admin/              dashboard admin, juga contoh
+src/app/not-found.tsx       halaman 404
+src/app/**/error.tsx        halaman error, satu untuk tiap bagian. Jaring terakhirnya global-error.tsx
 src/app/api/chat/           menerima pesan dan mengalirkan jawaban
 src/components/landing/     bagian halaman depan dan harga
 src/components/brand/       logo Kairou
-src/components/dummy/       isi layar contoh. Datanya di data.ts, ingatannya di store.ts
+src/components/dummy/       isi layar contoh. Datanya di data.ts, ingatannya di store.ts, akunnya di session.ts
+src/components/dummy/admin/ isi dashboard admin
+src/components/error/       gambar dan isi halaman error
 src/components/chat/        layar awal, obrolan, dan kotak pesan
 src/components/dashboard/   tabel importir, nilai pasar, pilihan produk
 src/lib/                    nama aplikasi, daftar produk, alamat hasil, format angka, kontrak data

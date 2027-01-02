@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { buttonClass } from "@/components/dashboard/button";
-import { h1Class, mainButtonClass } from "./classes";
+import { chipClass, h1Class, mainButtonClass } from "./classes";
 import { countryName, prospectById } from "./data";
 import { Icon } from "./icons";
 import { canWriteTo, COUNTRY_NOTICE, draftKey, LANGS, reasonsFor, writeMessage, type Lang } from "./message";
@@ -11,8 +11,6 @@ import { Buyer, StatusPill } from "./parts";
 import { CONTACTED, editDraft, notify, setStatus, statusOf, useDummy, writeTo } from "./store";
 
 const label = "text-sm font-bold text-midnight";
-const chip =
-  "cursor-pointer rounded-full border-[1.5px] border-edge px-4 py-2 font-semibold transition-colors hover:bg-kertas has-checked:border-midnight has-checked:bg-midnight has-checked:text-kertas has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus";
 
 export function ComposeScreen() {
   const { recipient, saved, drafts } = useDummy();
@@ -94,7 +92,7 @@ export function ComposeScreen() {
                 <legend className={label}>Alasan menghubungi</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {reasons.map((item, i) => (
-                    <label key={item.label} className={chip}>
+                    <label key={item.label} className={chipClass}>
                       <input
                         type="radio"
                         name="alasan"
@@ -111,7 +109,7 @@ export function ComposeScreen() {
                 <legend className={label}>Bahasa</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {LANGS.map(({ code, label: name }) => (
-                    <label key={code} className={chip}>
+                    <label key={code} className={chipClass}>
                       <input
                         type="radio"
                         name="bahasa"

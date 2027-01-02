@@ -113,7 +113,7 @@ export const COUNTS: Record<Hs6, Record<Country, Counts>> = {
 };
 
 // ---------- Perusahaan ----------
-type Row = {
+export type Row = {
   name: string;
   city: string;
   role: CompanyDetail["role"];
@@ -127,7 +127,7 @@ type Row = {
   indonesia?: true;
   match?: CompanyDetail["productMatch"];
   contact?: "form" | "free" | "none";
-  risk?: "young" | "check" | "lookalike" | "thin";
+  risk?: "young" | "check" | "lookalike" | "thin" | "sanctioned";
 };
 
 const ROWS: Record<Hs6, Record<Country, Row[]>> = {
@@ -482,6 +482,8 @@ const FLAGS: Record<NonNullable<Row["risk"]>, Partial<Record<RiskCheck["code"], 
   },
   lookalike: { email_domain: [3, "Domain emailnya mirip dengan situsnya, tetapi beda satu huruf."] },
   thin: {},
+  // Ditahan: tidak pernah tampil ke eksportir, jadi tidak ada di ROWS. Hanya dipakai di layar kurasi.
+  sanctioned: { sanctions_name: [5, "Namanya persis sama dengan satu badan usaha di daftar sanksi."] },
 };
 
 function riskChecks({ risk }: Row, official: boolean): RiskCheck[] {
@@ -512,7 +514,8 @@ export function riskLevel(checks: RiskCheck[]): CompanyDetail["riskLevel"] {
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
-function build(row: Row, hs6: Hs6, country: Country, index: number): Prospect {
+/** `index` menentukan id-nya, jadi harus berbeda untuk setiap perusahaan. */
+export function build(row: Row, hs6: Hs6, country: Country, index: number): Prospect {
   const domain = `${row.name
     .normalize("NFD")
     .toLowerCase()

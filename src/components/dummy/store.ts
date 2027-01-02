@@ -23,8 +23,10 @@ export type Saved = { id: string; status: number };
 type State = {
   question: string;
   /** Langkah di layar Cari prospek. */
-  phase: "ask" | "choose" | "run" | "done";
+  phase: "ask" | "choose" | "run" | "failed" | "crash" | "done";
   search: Search;
+  /** Riset berikutnya dibuat gagal. Cara memicunya ada di SPEC.md bagian 21.1. */
+  willFail: boolean;
   saved: readonly Saved[];
   /** Prospek yang sedang dibuatkan pesan. */
   recipient: string;
@@ -47,6 +49,7 @@ export const INITIAL: State = {
   question: "",
   phase: "ask",
   search: { hs6: "440220", country: "GB", condition: 0 },
+  willFail: false,
   saved: START.map(([name, status]) => ({ id: prospectByName(name).companyId, status })),
   recipient: prospectByName("Contoh Grill & Co Ltd").companyId,
   drafts: {},
@@ -70,19 +73,28 @@ export const getState = () => state;
 export const useDummy = () => useSyncExternalStore(subscribe, getState, () => INITIAL);
 
 // ---------- Mencari ----------
-/** Menerima pertanyaan, lalu lanjut ke pilihan kode HS kalau produknya ada di contoh. */
+/**
+ * Menerima pertanyaan, lalu lanjut ke pilihan kode HS kalau produknya ada di contoh. Dua kata memicu keadaan gagal
+ * supaya bisa dilihat: "gagal" untuk risetnya (SPEC.md bagian 21.1), dan "rusak" untuk layarnya.
+ */
 export function ask(question: string) {
-  const hs6 = recognize(question);
+  const willFail = /\bgagal\b/i.test(question);
+  const crash = /\brusak\b/i.test(question);
+  const hs6 = recognize(question) ?? (willFail || crash ? "440220" : null);
   set(
     hs6
-      ? { question, phase: "choose", search: { ...state.search, hs6, condition: 0 } }
-      : { question, phase: "ask" },
+      ? { question, willFail, phase: crash ? "crash" : "choose", search: { ...state.search, hs6, condition: 0 } }
+      : { question, willFail, phase: "ask" },
   );
 }
+
+export const isUnknown = ({ question }: State) => question !== "" && recognize(question) === null;
 
 export const startRun = (hs6: Hs6, country: Country) =>
   set({ phase: "run", search: { hs6, country, condition: 0 } });
 export const finishRun = () => set({ phase: "done" });
+/** Gagalnya sekali saja, supaya "Coba lagi" terlihat hasilnya. */
+export const failRun = () => set({ phase: "failed", willFail: false });
 export const backTo = (phase: "ask" | "choose") => set({ phase });
 
 export const changeSearch = (patch: Partial<Search>) => set({ search: { ...state.search, ...patch } });

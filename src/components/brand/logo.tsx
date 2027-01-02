@@ -16,12 +16,24 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-/** Huruf K sebagai bentuk besar di latar. Hanya hiasan. */
-export function BigK({ className = "", dot = false }: { className?: string; dot?: boolean }) {
+/** Huruf K sebagai bentuk besar di latar. Hanya hiasan. Dengan `dot={false}`, tempat titiknya masih kosong. */
+export function BigK({ className = "", dot }: { className?: string; dot?: boolean }) {
   return (
     <svg viewBox="0 0 261.87 318.4" aria-hidden className={`pointer-events-none ${className}`}>
       <path fill="currentColor" d={K} />
       {dot && <circle className="dot-in fill-coral" cx="203.1" cy="61.41" r="52.6" />}
+      {dot === false && (
+        <circle
+          className="stroke-edge"
+          cx="203.1"
+          cy="61.41"
+          r="51.6"
+          fill="none"
+          strokeWidth="1.5"
+          strokeDasharray="1.2 8.063"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   );
 }

@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/dashboard/button";
 import { MAX_MESSAGE_LENGTH } from "@/lib/chat";
 import { formatHs, formatNumber } from "@/lib/format";
 import { leaveQuestion } from "@/lib/handoff";
+import { pauseReason, useLimits } from "./admin/costs";
 import { h1Class, mainButtonClass } from "./classes";
 import {
   conditionsOf,
@@ -19,13 +20,26 @@ import {
   proofOf,
   type Country,
   type Hs6,
+  type Search,
 } from "./data";
 import { Icon } from "./icons";
 import { fitLabel, ROLE_LABEL } from "./labels";
 import { Risk, StatusPill } from "./parts";
 import { useProspectPanel } from "./prospect-panel";
 import { SearchSentence } from "./sentence";
-import { ask, backTo, changeSearch, finishRun, save, startRun, statusOf, useDummy } from "./store";
+import { useSession } from "./session";
+import {
+  ask,
+  backTo,
+  changeSearch,
+  failRun,
+  finishRun,
+  isUnknown,
+  save,
+  startRun,
+  statusOf,
+  useDummy,
+} from "./store";
 
 /** Setiap langkah mengganti isi layar, jadi fokusnya dipindah ke judul langkah yang baru. */
 const focusHeading = (node: HTMLHeadingElement | null) => node?.focus();
@@ -35,14 +49,18 @@ export function SearchScreen() {
   // Kuncinya ikut produk: layar ini tetap hidup saat ditinggalkan, jadi pilihan kode yang lama harus dibuang.
   if (phase === "choose") return <Choose key={search.hs6} />;
   if (phase === "run") return <Run />;
+  if (phase === "failed") return <Failed />;
   if (phase === "done") return <Results />;
+  // Supaya halaman error di dalam layar produk bisa dilihat. Yang menangkapnya app/(dummy)/error.tsx.
+  if (phase === "crash") throw new Error("Contoh layar yang gagal dibuka. Kesalahan ini disengaja.");
   return <Ask />;
 }
 
 // ---------- 1. Tulis produk ----------
 function Ask() {
   const router = useRouter();
-  const { question } = useDummy();
+  const state = useDummy();
+  const { question } = state;
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(question);
   const [asked, setAsked] = useState(question);
@@ -51,7 +69,7 @@ function Ask() {
     setAsked(question);
     setText(question);
   }
-  const unknown = question !== "";
+  const unknown = isUnknown(state);
 
   return (
     <div className="max-w-[44rem] pt-[6vh]">
@@ -130,12 +148,13 @@ function Choose() {
   const [code, setCode] = useState<string>(product.hs6);
   const [country, setCountry] = useState<Country>(search.country);
   const available = code === product.hs6;
+  const paused = pauseReason(useLimits(), useSession());
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (available) startRun(code as Hs6, country);
+        if (available && !paused) startRun(code as Hs6, country);
       }}
     >
       <h1 ref={focusHeading} tabIndex={-1} className={h1Class}>
@@ -189,52 +208,99 @@ function Choose() {
       </fieldset>
 
       <div className="mt-9 flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={!available} className={mainButtonClass}>
+        <button type="submit" disabled={!available || paused !== null} className={mainButtonClass}>
           Cari prospek
         </button>
-        {!available && <p>Data contoh belum memuat kode {formatHs(code)}. Pilih kode yang disarankan.</p>}
+        {paused ? (
+          <p className="font-semibold">{paused}</p>
+        ) : (
+          !available && <p>Data contoh belum memuat kode {formatHs(code)}. Pilih kode yang disarankan.</p>
+        )}
       </div>
     </form>
   );
 }
 
 // ---------- 3. Riset berjalan ----------
+/** Riset contoh yang gagal selalu berhenti di langkah kedua. */
+const FAILS_AT = 1;
+
 function Run() {
-  const { search } = useDummy();
+  const { search, willFail } = useDummy();
   const { hs6, country } = search;
   const [stage, setStage] = useState(0);
-  const { checked, matched } = COUNTS[hs6][country];
-  const stages = [
-    country === "GB" ? "Membaca catatan impor resmi" : "Membaca situs perusahaan dan daftar pameran",
-    `Memeriksa ${formatNumber(checked)} perusahaan`,
-    `Menulis alasan untuk ${matched[0]} yang cocok`,
-  ];
 
   useEffect(() => {
-    const timer = setTimeout(() => (stage < 2 ? setStage(stage + 1) : finishRun()), 950);
+    const timer = setTimeout(() => {
+      if (willFail && stage === FAILS_AT) failRun();
+      else if (stage < 2) setStage(stage + 1);
+      else finishRun();
+    }, 950);
     return () => clearTimeout(timer);
-  }, [stage]);
+  }, [stage, willFail]);
 
   return (
     <div className="max-w-[40rem] pt-[6vh]">
       <h1 ref={focusHeading} tabIndex={-1} className={h1Class}>
         Mencari pembeli {productOf(hs6).name} di {countryName(country)}
       </h1>
-      <ol className="mt-8 space-y-4 text-lg">
-        {stages.map((text, i) => (
-          <li key={text} className={`flex items-center gap-4 ${i > stage ? "text-soft" : "font-semibold text-midnight"}`}>
-            <span className="grid w-16 justify-items-start">
-              {i < stage ? <Icon name="check" className="size-6" /> : i === stage ? <Trail /> : null}
-            </span>
-            {text}
-            <span className="sr-only">{i < stage ? "selesai" : i === stage ? "sedang berjalan" : "menunggu"}</span>
-          </li>
-        ))}
-      </ol>
+      <Stages search={search} stage={stage} />
       <p className="mt-8 text-soft">Di versi jadi, riset biasanya selesai kurang dari 8 menit, dan halamannya boleh ditutup.</p>
       <button type="button" onClick={() => backTo("choose")} className={`${buttonClass} mt-6`}>
         Batal
       </button>
+    </div>
+  );
+}
+
+/** Langkah riset, dengan tanda di langkah yang sedang berjalan atau yang membuatnya berhenti. */
+function Stages({ search, stage, failed = false }: { search: Search; stage: number; failed?: boolean }) {
+  const { checked, matched } = COUNTS[search.hs6][search.country];
+  const stages = [
+    search.country === "GB" ? "Membaca catatan impor resmi" : "Membaca situs perusahaan dan daftar pameran",
+    `Memeriksa ${formatNumber(checked)} perusahaan`,
+    `Menulis alasan untuk ${matched[0]} yang cocok`,
+  ];
+  const now = failed ? "gagal" : "sedang berjalan";
+  return (
+    <ol className="mt-8 space-y-4 text-lg">
+      {stages.map((text, i) => (
+        <li key={text} className={`flex items-center gap-4 ${i > stage ? "text-soft" : "font-semibold text-midnight"}`}>
+          <span className="grid w-16 justify-items-start">
+            {i < stage && <Icon name="check" className="size-6" />}
+            {i === stage && (failed ? <Icon name="close" className="size-6 text-danger" /> : <Trail />)}
+          </span>
+          {text}
+          <span className="sr-only">{i < stage ? "selesai" : i === stage ? now : "menunggu"}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Failed() {
+  const { search } = useDummy();
+  return (
+    <div className="max-w-[40rem] pt-[6vh]">
+      <h1 ref={focusHeading} tabIndex={-1} className={h1Class}>
+        Riset {productOf(search.hs6).short} berhenti di tengah jalan
+      </h1>
+      <Stages search={search} stage={FAILS_AT} failed />
+      <div className="mt-8 space-y-3 text-lg">
+        <p>
+          Layanan pencarian yang dipakai Kairou tidak menjawab. Belum ada prospek yang tampil, karena buktinya belum
+          sempat diperiksa.
+        </p>
+        <p>Produk dan negara pilihan Anda masih tersimpan.</p>
+      </div>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => startRun(search.hs6, search.country)} className={mainButtonClass}>
+          Coba lagi
+        </button>
+        <button type="button" onClick={() => backTo("choose")} className={`${buttonClass} py-2.5`}>
+          Ganti kode atau negara
+        </button>
+      </div>
     </div>
   );
 }
